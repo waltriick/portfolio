@@ -17,7 +17,7 @@
      last     back cover, a single black page: the logo (favicon.svg, in white) centred on the lower margin,
               above it name, "archive", a short note, contact, date and time, aligned to the logo's left edge
    Title image of a project: chosen in the gallery editor, otherwise its first image.
-   The margins of all pages (around and at the bottom) are set in the gallery editor (layout.json), see also pdf-settings.js.
+   The margins of all pages (around and at the bottom) are set in the gallery editor (layout.js), see also pdf-settings.js.
    All settings (sizes, type, texts, positions) are in pdf-settings.js: this file only builds the book.
    Uses the free library pdf-lib (loaded only when you click "create pdf").
    ========================================================= */
@@ -375,6 +375,27 @@ async function aboutSpread(pdf, isImage) {
   return placed;
 }
 
+// shadow at the fold (PDF_FOLD in pdf-settings.js): a transparent PNG for each side, made once,
+// stretched over the height of the page; dark at the fold, fading softly into the page
+async function foldShadow(pdf) {
+  const make = towardsRight => {
+    const c = document.createElement("canvas");
+    c.width = Math.round(PDF_FOLD.width / 25.4 * 300);   // 300 dpi across, so the fade is smooth
+    c.height = 4;
+    const ctx = c.getContext("2d");
+    const g = ctx.createLinearGradient(0, 0, c.width, 0);
+    for (let k = 0; k <= 20; k++) {
+      const t = k / 20;                                  // 0 = fold, 1 = end of the shade
+      const a = PDF_FOLD.strength * Math.pow(1 - t, PDF_FOLD.softness);
+      g.addColorStop(towardsRight ? 1 - t : t, `rgba(0, 0, 0, ${a.toFixed(4)})`);
+    }
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, c.width, c.height);
+    return pdf.embedPng(c.toDataURL("image/png"));
+  };
+  return { left: await make(true), right: await make(false) };   // left page: fold on its right edge
+}
+
 // one page of a double page: everything that lies (partly) on it; an image across the fold appears on both pages
 // (titles: { spread, numbered, spec } of the project = with numbers and image titles, otherwise without;
 //  texts: text fields of this double page, each on the page where its left edge is)
@@ -399,11 +420,11 @@ function contentPage(page, items, side, titles, texts = []) {
   // the list of image titles of this page
   const lines = pdfCaptionLines(items, titles.numbered, titles.spread, side, titles.folder);
   if (!lines.length) return;
-  const spot = pdfCaptionSpot(titles.spec, titles.spread, side, lines.length, PDF.margin, PDF.marginBottom);
+  const spot = pdfCaptionSpot(titles.spec, titles.spread, side, lines.length, PDF.margin, PDF.marginBottom, PDF.captionGap);
   const width = Math.max(...lines.map(l => textWidth(safe(l.title), size, "normal"))) + numberColumn;
   lines.forEach((l, i) => {
     const y = spot.y + i * pdfCaptionLine();
-    if (pdfCaptionRight(side)) {                         // left page, mirrored: "title  1", ending at xr
+    if (pdfCaptionAlign(titles.spec, titles.spread, side) === "right") {   // "title  1", ending at xr
       const xr = spot.xr ?? spot.x + width;
       captionText(page, String(l.n), xr, y, "right");
       captionText(page, l.title, xr - numberColumn, y, "right");
@@ -426,7 +447,8 @@ function captionText(page, text, x, y, align = "left") {
 }
 
 /* ---------- building the book ---------- */
-async function makePortfolio(chosen, report) {
+// print: true = for printing (no shadow at the fold, file name ending in "_print")
+async function makePortfolio(chosen, report, { print = false } = {}) {
   report("loading the pdf tool …");
   await loadPdfLib();
   const pdf = await PDFLib.PDFDocument.create();
@@ -439,6 +461,7 @@ async function makePortfolio(chosen, report) {
   };
   PDF.margin = ((await layoutData) || {}).pdf?.margin ?? PDF_MARGIN;   // margins from the gallery editor
   PDF.marginBottom = ((await layoutData) || {}).pdf?.marginBottom ?? PDF_MARGIN_BOTTOM;
+  PDF.captionGap = ((await layoutData) || {}).pdf?.grid?.rowGutter ?? PDF_CAPTION.gap;   // image titles: one row gap below the image area
   PDF.coverFrost = pdfFrostOf(await layoutData, "coverFrost");   // frosted glass as set in the gallery editor
   PDF.introFrost = pdfFrostOf(await layoutData, "introFrost");
 
@@ -462,7 +485,7 @@ async function makePortfolio(chosen, report) {
     intros.push(img ? await pdf.embedJpg(frostedImage(img, PDF.introFrost, titlePos[i])) : null);
   }
 
-  // cover: the image chosen in the gallery editor ("folder/file" in layout.json), filling the page
+  // cover: the image chosen in the gallery editor ("folder/file" in layout.js), filling the page
   const coverPath = ((await layoutData) || {}).pdf?.cover;
   const coverImg = coverPath ? await loadImage(`${ASSET_FOLDER}/${coverPath.split("/").map(encodeURIComponent).join("/")}`) : null;
   const coverPos = ((await layoutData) || {}).pdf?.coverPos;   // part of the image, moved in the editor
@@ -518,8 +541,14 @@ async function makePortfolio(chosen, report) {
 
   report("writing the pdf …");
   const pages = plan.map(() => pdf.addPage([A4.w * PT, A4.h * PT]));
+  const fold = PDF_FOLD.show && !print ? await foldShadow(pdf) : null;
   plan.forEach(({ draw, number }, i) => {
     if (draw) draw(pages[i]);
+    // shadow at the fold: every page except the cover (first) and the back cover (last)
+    if (fold && i > 0 && i < plan.length - 1) {
+      const left = (i + 1) % 2 === 0;                 // even page numbers are left pages
+      drawImage(pages[i], left ? fold.left : fold.right, left ? A4.w - PDF_FOLD.width : 0, 0, PDF_FOLD.width, A4.h);
+    }
     if (number !== false) pageNumber(pages[i], i + 1);
   });
 
@@ -528,8 +557,8 @@ async function makePortfolio(chosen, report) {
   const bytes = await pdf.save();
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-  a.download = PDF.fileName;
+  a.download = print ? PDF.fileName.replace(/\.pdf$/i, "_print.pdf") : PDF.fileName;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-  report(`pdf created · ${plan.length} pages`);
+  report(`pdf created · ${plan.length} pages${print ? " · for printing" : ""}`);
 }

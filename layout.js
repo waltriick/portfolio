@@ -1,4 +1,5 @@
-{
+// written by editor.html — the arrangement of all projects (website and pdf)
+window.LOCAL_LAYOUT = {
  "version": 1,
  "projects": {
   "alors_on_danse": {
@@ -207,14 +208,14 @@
      {
       "file": "alors_on_danse_axonometry_nightclub.jpg",
       "spread": 1,
-      "x": 102,
+      "x": 84.75,
       "y": 100.99,
-      "w": 93,
+      "w": 110.25,
       "crop": {
-       "l": 0.0381,
-       "t": 0,
-       "r": 0.0432,
-       "b": 0
+       "l": 0,
+       "t": 0.0487,
+       "r": 0,
+       "b": 0.0331
       }
      },
      {
@@ -228,19 +229,19 @@
       "file": "alors_on_danse_visualization_nightclub_seperating_walls.jpg",
       "spread": 1,
       "x": 225,
-      "y": 168.78,
-      "w": 73.71
+      "y": 174.06,
+      "w": 69.75
      },
      {
       "file": "alors_on_danse_floorplan_nightclub.jpg",
       "spread": 1,
-      "x": 102,
+      "x": 84.75,
       "y": 14.99,
-      "w": 93,
+      "w": 110.25,
       "crop": {
        "l": 0,
        "t": 0,
-       "r": 0.1791,
+       "r": 0.0269,
        "b": 0
       }
      },
@@ -293,14 +294,14 @@
      {
       "file": "alors_on_danse_floorplan_regular_floor.jpg",
       "spread": 3,
-      "x": 16.2,
-      "y": 59.34,
-      "w": 178.8,
+      "x": 15,
+      "y": 29,
+      "w": 180,
       "crop": {
-       "l": 0.0443,
+       "l": 0.0579,
        "t": 0.1152,
-       "r": 0.0514,
-       "b": 0.0499
+       "r": 0.0702,
+       "b": 0.1684
       }
      },
      {
@@ -415,17 +416,12 @@
      "alors_on_danse_model_1-25_podest.jpg",
      "alors_on_danse_visualization_nightclub_crowded.jpg"
     ],
-    "captions": {},
+    "captions": {
+     "4-0": {
+      "align": "right"
+     }
+    },
     "texts": [
-     {
-      "spread": 0,
-      "x": 15,
-      "y": 15,
-      "w": 60,
-      "text": "",
-      "size": 10,
-      "style": "normal"
-     },
      {
       "spread": 0,
       "x": 15,
@@ -438,9 +434,27 @@
      {
       "spread": 1,
       "x": 15,
-      "y": 150.2,
+      "y": 14.99,
       "w": 63.75,
-      "text": "The nightclub will be build in a part of the parking garage. The cut out of the ceiling will be reuses as the seperation walls between the new club and the remaining parking area",
+      "text": "The nightclub will be built in part of the parking garage. The concrete cut out of the slab will be reused to build the dividing walls between the new club and the remaining parking area. The cut slab pieces are stacked to form the walls and held in place by construction props clamped between the floor and ceiling slabs on both sides.",
+      "size": 12,
+      "style": "normal"
+     },
+     {
+      "spread": 2,
+      "x": 38.25,
+      "y": 52.01,
+      "w": 63.75,
+      "text": "A fully transparent acrylic glass model of the existing building reveals the new nightclub, the complete ventilation system, the pipes connecting the club to the apartments and the heating elements inside the apartments.",
+      "size": 12,
+      "style": "normal"
+     },
+     {
+      "spread": 3,
+      "x": 15,
+      "y": 187,
+      "w": 63.75,
+      "text": "The six regular floors are organised in layers. The outer layer is a climatic buffer zone that changes with the seasons, from circulation space to private living space. The next layer is the core living space, with bedrooms, kitchen and dining area. The innermost layer, between the thermal walls, holds each apartment's bathroom.",
       "size": 12,
       "style": "normal"
      }
@@ -525,7 +539,7 @@
       "file": "house_of_metal_concept_drawings_with_aceton.jpg",
       "spread": 0,
       "x": 15,
-      "y": 187,
+      "y": 187.01,
       "w": 156.75,
       "crop": {
        "l": 0,
@@ -562,9 +576,9 @@
      },
      {
       "file": "house_of_metal_concept_served_and_servant_spaces.jpg",
-      "spread": 3,
-      "x": 271.5,
-      "y": 187,
+      "spread": 1,
+      "x": 15,
+      "y": 15,
       "w": 133.5,
       "crop": {
        "l": 0.0467,
@@ -575,22 +589,22 @@
      },
      {
       "file": "house_of_metal_visualization_gallery_inside.jpg",
-      "spread": 1,
-      "x": 225,
-      "y": 58,
-      "w": 87,
+      "spread": 3,
+      "x": 294.75,
+      "y": 101,
+      "w": 110.25,
       "crop": {
        "l": 0,
-       "t": 0.0457,
+       "t": 0.0026,
        "r": 0,
-       "b": 0.0178
+       "b": 0
       }
      },
      {
       "file": "house_of_metal_visualization_gallery_outside.jpg",
-      "spread": 1,
+      "spread": 3,
       "x": 15,
-      "y": 57.98,
+      "y": 15,
       "w": 156.75
      },
      {
@@ -609,12 +623,12 @@
      {
       "file": "house_of_metal_visualization_workshop_outside.jpg",
       "spread": 2,
-      "x": 294.75,
+      "x": 225,
       "y": 15,
-      "w": 110.25,
+      "w": 133.5,
       "crop": {
        "l": 0,
-       "t": 0.0325,
+       "t": 0.201,
        "r": 0,
        "b": 0
       }
@@ -622,22 +636,73 @@
      {
       "file": "house_of_metal_concept_material.jpg",
       "spread": 2,
-      "x": 312,
-      "y": 131.15,
-      "w": 93,
+      "x": 318,
+      "y": 138,
+      "w": 87,
       "crop": {
-       "l": 0,
-       "t": 0,
-       "r": 0.1204,
-       "b": 0.0914
+       "l": 0.1065,
+       "t": 0.0686,
+       "r": 0.1022,
+       "b": 0.1017
       }
      }
     ],
     "hidden": [
      "house_of_metal_concept_circulation.jpg"
     ],
-    "captions": {},
-    "texts": []
+    "captions": {
+     "0-0": {
+      "align": "right"
+     }
+    },
+    "texts": [
+     {
+      "spread": 0,
+      "x": 15,
+      "y": 101,
+      "w": 63.75,
+      "text": "One of the first ideas for the circulation concept came from a close-up of a record, showing how its groove cuts into the material, guiding the needle and producing sound along its path. Instead of building high walls to shield the \"island\" between the train tracks from its surroundings, the paths are dug into the ground. Three key moments along these paths are shown in conceptual collages made using acetone transfer prints.",
+      "size": 12,
+      "style": "normal"
+     },
+     {
+      "spread": 1,
+      "x": 15,
+      "y": 102.07,
+      "w": 60,
+      "text": "The floor plan is organised around inner servant spaces, which open up served spaces around them. Subtraction creates further spaces, which shape the open outdoor areas on the island.",
+      "size": 12,
+      "style": "normal"
+     },
+     {
+      "spread": 2,
+      "x": 15,
+      "y": 62,
+      "w": 63.75,
+      "text": "Kilns, workbenches, storage and other ancillary functions are housed in the functional cores and thick wall elements, leaving generous working areas in between.",
+      "size": 12,
+      "style": "normal"
+     },
+     {
+      "spread": 2,
+      "x": 248.25,
+      "y": 144,
+      "w": 63.75,
+      "text": "The façade is layered in different materials, which step forward and back. Each material sits on its own layer: thick rammed concrete elements from the cores and walls, burnished steel elements holding all operable parts such as doors and ventilation flaps, and fixed floor-to-ceiling glazing. The horizontal bands that divide the building project furthest.",
+      "size": 12,
+      "style": "normal",
+      "align": "right"
+     },
+     {
+      "spread": 3,
+      "x": 294.75,
+      "y": 78.5,
+      "w": 63.75,
+      "text": "The gallery building follows the same principles in shaping its spaces and layering its façade.",
+      "size": 12,
+      "style": "normal"
+     }
+    ]
    }
   },
   "la_rotante": {
@@ -874,13 +939,13 @@
      {
       "file": "la_rotante_sanding.jpg",
       "spread": 0,
-      "x": 108.75,
-      "y": 145.27,
-      "w": 63,
+      "x": 108,
+      "y": 144,
+      "w": 63.75,
       "crop": {
        "l": 0.1571,
        "t": 0,
-       "r": 0.3129,
+       "r": 0.3151,
        "b": 0
       }
      }
@@ -889,7 +954,35 @@
      "la_rotante_detail.jpg"
     ],
     "captions": {},
-    "texts": []
+    "texts": [
+     {
+      "spread": 0,
+      "x": 15,
+      "y": 15,
+      "w": 63.75,
+      "text": "Production starts with a 5 mm aluminium sheet. It is cut, bent and drilled for the hinges, then sanded or powder-coated to achieve the final finish.",
+      "size": 12,
+      "style": "normal"
+     },
+     {
+      "spread": 1,
+      "x": 15,
+      "y": 101,
+      "w": 60,
+      "text": "Each finish gives the lamp a different function. The raw aluminium version reflects more light towards the back, while the black version mainly shades the direct light.",
+      "size": 12,
+      "style": "normal"
+     },
+     {
+      "spread": 2,
+      "x": 84.75,
+      "y": 187,
+      "w": 63.75,
+      "text": "A cardboard box was designed to protect the lamp during storage and shipping and to create a high-quality unboxing experience.",
+      "size": 12,
+      "style": "normal"
+     }
+    ]
    },
    "coverPos": {
     "x": 0.5,
@@ -1169,7 +1262,7 @@
       }
      },
      {
-      "file": "cool_lab_test_textile_hanging.jpg",
+      "file": "cool_lab_test_water_mist.jpg",
       "spread": 1,
       "x": 84.75,
       "y": 52,
@@ -1183,10 +1276,39 @@
      }
     ],
     "hidden": [
-     "cool_lab_test_water_mist.jpg"
+     "cool_lab_test_textile_hanging.jpg"
     ],
     "captions": {},
-    "texts": []
+    "texts": [
+     {
+      "spread": 0,
+      "x": 15,
+      "y": 187,
+      "w": 63.75,
+      "text": "A LiDAR scan of the TUM campus's main courtyard provided a point cloud that served as the basis for further sun and heat analyses.\n",
+      "size": 12,
+      "style": "normal"
+     },
+     {
+      "spread": 1,
+      "x": 84.75,
+      "y": 144,
+      "w": 63.75,
+      "text": "The materials and the construction of the textile sunshade and the water mist system were tested on site beforehand.",
+      "size": 12,
+      "style": "normal"
+     },
+     {
+      "spread": 1,
+      "x": 275.25,
+      "y": 187,
+      "w": 60,
+      "text": "The pavilion stood on site for a single day. It was assembled on the morning of a hot summer day and taken down in the evening. Afterwards, all materials were fully recycled.",
+      "size": 12,
+      "style": "normal",
+      "align": "right"
+     }
+    ]
    },
    "coverPos": {
     "x": 1,
@@ -1270,21 +1392,27 @@
      {
       "file": "salt_away_photo_site.jpg",
       "spread": 0,
-      "x": 294.75,
-      "y": 14.99,
-      "w": 110.25
+      "x": 15,
+      "y": 15,
+      "w": 110.25,
+      "crop": {
+       "l": 0.0272,
+       "t": 0,
+       "r": 0.054,
+       "b": 0
+      }
      },
      {
       "file": "salt_away_model_1-200.jpg",
       "spread": 0,
-      "x": 15,
+      "x": 225,
       "y": 147.87,
       "w": 179.84
      },
      {
       "file": "salt_away_axonometry.jpg",
       "spread": 0,
-      "x": 61.5,
+      "x": 225,
       "y": 15,
       "w": 133.5,
       "crop": {
@@ -1311,8 +1439,14 @@
       "file": "salt_away_axonometry_exploded.jpg",
       "spread": 1,
       "x": 318,
-      "y": 151,
-      "w": 87
+      "y": 144,
+      "w": 87,
+      "crop": {
+       "l": 0.0244,
+       "t": 0,
+       "r": 0.0401,
+       "b": 0
+      }
      },
      {
       "file": "salt_away_section_perspective.jpg",
@@ -1356,7 +1490,7 @@
      {
       "file": "salt_away_brine_experiment.jpg",
       "spread": 2,
-      "x": 108,
+      "x": 131.25,
       "y": 15,
       "w": 63.75,
       "crop": {
@@ -1382,14 +1516,67 @@
      {
       "file": "salt_away_visualization_workshop.jpg",
       "spread": 2,
-      "x": 241,
+      "x": 248.25,
       "y": 15,
-      "w": 164
+      "w": 156.75,
+      "crop": {
+       "l": 0.0271,
+       "t": 0,
+       "r": 0.0171,
+       "b": 0
+      }
      }
     ],
     "hidden": [],
     "captions": {},
-    "texts": []
+    "texts": [
+     {
+      "spread": 0,
+      "x": 15,
+      "y": 187,
+      "w": 63.75,
+      "text": "A promenade along the coast of Ayia Napa is the ideal site for the desalination plant. It brings tourists to the site and raises interest in and awareness of sustainable fresh-water production.",
+      "size": 12,
+      "style": "normal"
+     },
+     {
+      "spread": 1,
+      "x": 223.75,
+      "y": 144,
+      "w": 65,
+      "text": "Exposed to the salty coastal air, the timber structure develops a distinctive grey patina, which acts as natural protection against fungi and insects.",
+      "size": 12,
+      "style": "normal"
+     },
+     {
+      "spread": 1,
+      "x": 15,
+      "y": 19,
+      "w": 63.75,
+      "text": "The building rests on individual pad foundations, leaving most of the coastal ground undisturbed. Half of them sit on the rocky shore, the other half on the breakwater built up in the sea.",
+      "size": 12,
+      "style": "normal"
+     },
+     {
+      "spread": 2,
+      "x": 15,
+      "y": 56.5,
+      "w": 63.75,
+      "text": "A small experiment showed that salt panels can be produced as a building material and led us to build a 1:1 model of an actual panel. The metal mesh inside gives the panel enough stability to carry its own weight.",
+      "size": 12,
+      "style": "normal"
+     },
+     {
+      "spread": 2,
+      "x": 341.25,
+      "y": 153.5,
+      "w": 63.75,
+      "text": "The walls of the on-site workshop are made from the plant's own salt panels. They let natural light through and can be rotated or slid to the side.",
+      "size": 12,
+      "style": "normal",
+      "align": "right"
+     }
+    ]
    }
   }
  },
@@ -1494,7 +1681,8 @@
     }
    ],
    "hidden": [],
-   "spreads": 1
+   "spreads": 1,
+   "texts": []
   },
   "grid": {
    "columns": 8,
@@ -1522,4 +1710,86 @@
    "grain": 5
   }
  }
-}
+};
+window.LOCAL_ASSETS = [
+ "assets/about_me/patrick_walter.jpg",
+ "assets/alors_on_danse/alors_on_danse_axonometry_bathroom.jpg",
+ "assets/alors_on_danse/alors_on_danse_axonometry_nightclub.jpg",
+ "assets/alors_on_danse/alors_on_danse_elevation_rue_de_la_loi.jpg",
+ "assets/alors_on_danse/alors_on_danse_elevation.jpg",
+ "assets/alors_on_danse/alors_on_danse_entrance_metro_station.jpg",
+ "assets/alors_on_danse/alors_on_danse_floorplan_animation.mp4",
+ "assets/alors_on_danse/alors_on_danse_floorplan_nightclub.jpg",
+ "assets/alors_on_danse/alors_on_danse_floorplan_regular_floor.jpg",
+ "assets/alors_on_danse/alors_on_danse_model_1_25_animation.mp4",
+ "assets/alors_on_danse/alors_on_danse_model_1-25_composition.jpg",
+ "assets/alors_on_danse/alors_on_danse_model_1-25_hallway.jpg",
+ "assets/alors_on_danse/alors_on_danse_model_1-25_installations.jpg",
+ "assets/alors_on_danse/alors_on_danse_model_1-25_podest.jpg",
+ "assets/alors_on_danse/alors_on_danse_model_1-25_top_view.jpg",
+ "assets/alors_on_danse/alors_on_danse_model_1-100_composition.jpg",
+ "assets/alors_on_danse/alors_on_danse_model_1-100_overview.jpg",
+ "assets/alors_on_danse/alors_on_danse_model_1-100_photo_setup.jpg",
+ "assets/alors_on_danse/alors_on_danse_newspaper.jpg",
+ "assets/alors_on_danse/alors_on_danse_section.jpg",
+ "assets/alors_on_danse/alors_on_danse_siteplan.jpg",
+ "assets/alors_on_danse/alors_on_danse_visualization_bathroom.jpg",
+ "assets/alors_on_danse/alors_on_danse_visualization_dining.jpg",
+ "assets/alors_on_danse/alors_on_danse_visualization_hallway.jpg",
+ "assets/alors_on_danse/alors_on_danse_visualization_kitchen.jpg",
+ "assets/alors_on_danse/alors_on_danse_visualization_nightclub_crowded.jpg",
+ "assets/alors_on_danse/alors_on_danse_visualization_nightclub_seperating_walls.jpg",
+ "assets/alors_on_danse/alors_on_danse_visualization_nightclub.jpg",
+ "assets/cool_lab/cool_lab_build_up.mp4",
+ "assets/cool_lab/cool_lab_gathering_on_pavilion.jpg",
+ "assets/cool_lab/cool_lab_pointcloud_of_campus.jpg",
+ "assets/cool_lab/cool_lab_test_slackline.jpg",
+ "assets/cool_lab/cool_lab_test_textile_hanging.jpg",
+ "assets/cool_lab/cool_lab_test_water_mist.jpg",
+ "assets/cool_lab/cool_lab_textile_closeup.jpg",
+ "assets/cool_lab/cool_lab_textile_installation.jpg",
+ "assets/cool_lab/cool_lab_visualization_bird_eye.jpg",
+ "assets/cool_lab/cool_lab_visualization_front.jpg",
+ "assets/cool_lab/cool_lab_watercan.mp4",
+ "assets/house_of_metal/house_of_metal_concept_circulation.jpg",
+ "assets/house_of_metal/house_of_metal_concept_drawings_with_aceton.jpg",
+ "assets/house_of_metal/house_of_metal_concept_material.jpg",
+ "assets/house_of_metal/house_of_metal_concept_served_and_servant_spaces.jpg",
+ "assets/house_of_metal/house_of_metal_concept_vinyl_groove.jpg",
+ "assets/house_of_metal/house_of_metal_floorplan_animation.mp4",
+ "assets/house_of_metal/house_of_metal_photo_entrance.jpg",
+ "assets/house_of_metal/house_of_metal_visualization_gallery_inside.jpg",
+ "assets/house_of_metal/house_of_metal_visualization_gallery_outside.jpg",
+ "assets/house_of_metal/house_of_metal_visualization_workshop_inside.jpg",
+ "assets/house_of_metal/house_of_metal_visualization_workshop_outside.jpg",
+ "assets/la_rotante/la_rotante_after_sandblast.jpg",
+ "assets/la_rotante/la_rotante_bending.jpg",
+ "assets/la_rotante/la_rotante_black_finish.jpg",
+ "assets/la_rotante/la_rotante_blue_finish.jpg",
+ "assets/la_rotante/la_rotante_cad_drawing_for_production.jpg",
+ "assets/la_rotante/la_rotante_cardboard_box.jpg",
+ "assets/la_rotante/la_rotante_detail.jpg",
+ "assets/la_rotante/la_rotante_in_use.jpg",
+ "assets/la_rotante/la_rotante_prototype.jpg",
+ "assets/la_rotante/la_rotante_raw_aluminium_finish.jpg",
+ "assets/la_rotante/la_rotante_rotation.mp4",
+ "assets/la_rotante/la_rotante_sanding.jpg",
+ "assets/la_rotante/la_rotante_unboxing.jpg",
+ "assets/la_rotante/la_rotante_waterjet_cut.jpg",
+ "assets/lamina/lamina_cast_mold.jpg",
+ "assets/lamina/lamina_liquid_bronze.jpg",
+ "assets/lamina/lamina_patination_process.jpg",
+ "assets/lamina/lamina_placment_in_door.jpg",
+ "assets/lamina/lamina_removal_of_clay.jpg",
+ "assets/salt_away/salt_away_axonometry_exploded.jpg",
+ "assets/salt_away/salt_away_axonometry.jpg",
+ "assets/salt_away/salt_away_brine_experiment.jpg",
+ "assets/salt_away/salt_away_model_1-1.jpg",
+ "assets/salt_away/salt_away_model_1-20.jpg",
+ "assets/salt_away/salt_away_model_1-200.jpg",
+ "assets/salt_away/salt_away_photo_site.jpg",
+ "assets/salt_away/salt_away_rotable_elements.jpg",
+ "assets/salt_away/salt_away_section_perspective.jpg",
+ "assets/salt_away/salt_away_visualization_outside.jpg",
+ "assets/salt_away/salt_away_visualization_workshop.jpg"
+];

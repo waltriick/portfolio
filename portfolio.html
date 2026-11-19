@@ -34,9 +34,8 @@
   </div>
 </main>
 
-<!-- Opened locally: layout.js (written by the gallery editor) contains the list of all files -->
-<!-- also on a test server on your own computer (localhost), where there is no assets.json -->
-<script>if (location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) document.write('<script src="layout.js"><\/script>');</script>
+<!-- layout.js (written by the gallery editor): the arrangement, and locally also the list of all files; online loaded fresh (?v=…) -->
+<script>document.write('<script src="layout.js' + (location.protocol.startsWith("http") ? "?v=" + Date.now() : "") + '"><\/script>');</script>
 
 <!-- shared by all pages: projects.js = your projects and texts · media.js = finds the images · site.js = behaviour
      pdf-settings.js = all settings of the PDF (shared with the editor) · pdf.js = builds the PDF -->
@@ -84,13 +83,21 @@ list.addEventListener("click", e => {
 update();
 
 // build the PDF from the chosen projects (in the order of the list), see pdf.js
+// hidden: with the Alt / Option key (⌥) held down, a version for printing (no shadow at the fold)
 const make = document.getElementById("make");
-make.addEventListener("click", async () => {
+// while the key is held down the button says so
+const makeLabel = make.querySelector(".blur");
+const showPrint = on => { makeLabel.textContent = on ? "create pdf for print" : "create pdf"; };
+window.addEventListener("keydown", e => { if (e.key === "Alt") showPrint(true); });
+window.addEventListener("keyup", e => { if (e.key === "Alt") showPrint(false); });
+window.addEventListener("blur", () => showPrint(false));          // key let go in another window
+make.addEventListener("pointerenter", e => showPrint(e.altKey));   // key already held when the mouse arrives
+make.addEventListener("click", async ev => {
   const count = document.getElementById("count");
   const chosenProjects = projects.filter(p => selected().includes(p.slug));
   make.disabled = true;
   try {
-    await makePortfolio(chosenProjects, text => count.textContent = text);
+    await makePortfolio(chosenProjects, text => count.textContent = text, { print: ev.altKey });
   } catch (e) {
     count.textContent = "the pdf could not be created: " + e.message;
   }

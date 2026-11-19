@@ -13,6 +13,7 @@ function fileName(title) {
 // List of all files, written automatically by GitHub on every push (assets.json).
 // Online the site reads only this one file instead of searching for every image.
 // Locally (or if it is missing) the list from layout.js is used instead.
+// (layout.js itself is loaded by the page with a <script> tag, before this file)
 function loadJSON(file, local) {
   const fallback = () => local() || null;
   return location.protocol.startsWith("http")
@@ -21,7 +22,7 @@ function loadJSON(file, local) {
 }
 const manifest = loadJSON("assets.json", () => window.LOCAL_ASSETS);
 // Arrangement made with the gallery editor (editor.html)
-const layoutData = loadJSON("layout.json", () => window.LOCAL_LAYOUT);
+const layoutData = Promise.resolve(window.LOCAL_LAYOUT || null);
 
 const encodePath = path => path.split("/").map(encodeURIComponent).join("/");
 async function savedLayout(project) {

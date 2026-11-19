@@ -40,10 +40,10 @@
 
 <main id="content"></main>
 
-<!-- Opened locally (double-click): layout.js, written by the gallery editor, contains the
-     arrangement and the list of all files, because browsers don't let local pages load layout.json -->
-<!-- also on a test server on your own computer (localhost), where there is no assets.json -->
-<script>if (location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) document.write('<script src="layout.js"><\/script>');</script>
+<!-- layout.js, written by the gallery editor: the arrangement of all projects (online and locally).
+     It also holds the list of all files, used only locally (online GitHub writes assets.json).
+     Online it is always loaded fresh (?v=…), so a new arrangement shows right after the push. -->
+<script>document.write('<script src="layout.js' + (location.protocol.startsWith("http") ? "?v=" + Date.now() : "") + '"><\/script>');</script>
 
 <!-- shared by all pages: projects.js = your projects and texts · media.js = finds the images · site.js = behaviour -->
 <script src="projects.js"></script>
@@ -941,7 +941,7 @@ function projectPage(project) {
 
   media(project).then(async list => {
     if (location.hash.slice(1) !== project.slug) return;   // another page was opened meanwhile
-    // Aspect ratios: saved by the editor in layout.json, so no image has to be loaded in advance.
+    // Aspect ratios: saved by the editor in layout.js, so no image has to be loaded in advance.
     // Only files the editor has not seen yet are measured (that loads them once).
     const data = await layoutData;
     const known = (data && data.ratios) || {};

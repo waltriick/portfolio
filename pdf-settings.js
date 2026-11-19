@@ -10,9 +10,10 @@
      4  title pages of the projects   PDF_INTRO
      5  image pages: image titles     PDF_CAPTION
      6  text fields                   PDF_TEXT
-   Part 2: what the gallery editor stores in layout.json, and the code shared by editor and pdf.
+     7  shadow at the fold            PDF_FOLD
+   Part 2: what the gallery editor stores in layout.js, and the code shared by editor and pdf.
 
-   Set in the gallery editor instead (stored in layout.json): the margins, the guides, the cover image,
+   Set in the gallery editor instead (stored in layout.js): the margins, the guides, the cover image,
    the title images, the frosted glass of cover and title pages, and where every image goes.
    ========================================================= */
 
@@ -81,7 +82,7 @@ const PDF_COVER = {
   list: {                 // the projects in the pdf along the left edge: title and year, turned to read downwards
     show: true,           // false = no list
     size: 10,             // pt
-    style: "normal",      // "normal", "bold", "italic" or "bold italic"
+    style: "italic",      // "normal", "bold", "italic" or "bold italic"
     lineHeight: 1.2,      // between title and year
     x: null,              // mm from the left edge of the page to the list (null = the margin)
     perColumn: 7,         // projects in one column (more: a second column to the right)
@@ -133,15 +134,17 @@ const PDF_INTRO = {
 // image titles: every page with images gets a small list "1  title" (title = file name without its ending
 // and without the project in front, _ becomes a space); every image gets its number small below its lower right corner.
 // Mirrored at the fold: on a left page the list is right-aligned towards the middle of the book ("title  1"),
-// on a right page left-aligned from the middle ("1  title")
+// on a right page left-aligned from the middle ("1  title"), until left or right is chosen for a list
+// in the gallery editor (click it, then "left" / "right" on the right).
 const PDF_CAPTION = {
   show: true,           // false = no image titles and no numbers in the pdf
-  mirror: true,         // false = left-aligned "1  title" on both pages
+  mirror: true,         // false = left-aligned "1  title" on both pages (where no alignment is chosen in the editor)
   size: 10,             // pt, titles and numbers
   lineHeight: 1.2,      // line spacing of the image titles (× font size; the other texts: 1.45)
   numberColumn: 5,      // mm, room for the number in front of the title
   numberGap: 1.2,       // mm between the lower edge of an image and its number
-  gap: 4                // mm between the lower edge of the image area (lower margin) and the image titles
+  gap: 4                // mm between the lower edge of the image area (lower margin) and the image titles,
+                        // until a "row gap" of the guides is set in the editor (then that is used)
 };
 
 
@@ -156,10 +159,24 @@ const PDF_TEXT = {
 };
 
 
+/* ---------- 7  shadow at the fold ----------
+   A soft grey shade at the inner edge of every page, like the fold of a printed book
+   (left page: at its right edge, right page: at its left edge; not on the cover and the back cover).
+   It lies over everything, also over images that reach the fold.
+   For printing: hold the Alt / Option key (⌥) while clicking "create pdf" – that pdf has no shadow
+   (its file name ends in "_print"). */
+const PDF_FOLD = {
+  show: true,           // false = no shadow
+  width: 20,            // mm, how far the shade reaches into the page
+  strength: 0.12,       // darkness right at the fold (0 = none, 1 = black)
+  softness: 2.2         // how quickly it fades (1 = evenly, higher = darker only close to the fold)
+};
+
+
 /* =========================================================
-   PART 2 — layout.json and shared code (nothing to set here)
+   PART 2 — layout.js and shared code (nothing to set here)
    The images of a project in the PDF sit on double pages after its introduction double page.
-   In layout.json (per project):
+   In layout.js (per project):
      "pdf": { "spreads": 2,                                  number of double pages
               "items": [ { "file": "x.jpg", "spread": 0,    double page (0 = the first)
                            "x": 30, "y": 20, "w": 120,      mm on the double page (420 × 297 mm),
@@ -171,7 +188,8 @@ const PDF_TEXT = {
               "captions": { "0-1": { "x": 14, "y": 260 } }, optional: spot of the image titles of a page
                                                             ("double page-side", side 0 = left, 1 = right),
                                                             mm from the top left corner of that page
-                                                            (left page: "xr" = where its lines end);
+                                                            ("xr" = where its lines end), "align": "left"
+                                                            or "right" (without it: mirrored at the fold);
                                                             without it: bottom left, just below the image area
               "texts": [ { "spread": 0, "x": 20, "y": 30, "w": 60, text fields: double page, spot (mm, top left
                            "text": "…", "size": 10,          corner), width, the text (\n = new line),
@@ -227,16 +245,22 @@ function pdfCaptionLines(items, numbered, spread, side, folder) {
     .map(e => ({ n: numbered[e.file], title: pdfTitle(e.file, folder) }));
 }
 
-// the image titles of a page are right-aligned (left page, mirrored) or left-aligned
+// without a choice of its own the list is mirrored: right-aligned on a left page, left-aligned on a right page
 const pdfCaptionRight = side => PDF_CAPTION.mirror && side === 0;
-// spot of the image titles of a page (mm from the top left corner of that page): { x, y } = where the lines start,
-// or { xr, y } = where they end (right-aligned list). Without a spot of its own: in the lower margin, just below
-// the image area, at the inner margin (left page: ending there, right page: starting there)
-function pdfCaptionSpot(spec, spread, side, count, margin, bottom = margin) {
+// alignment of the image titles of a page: "left" ("1  title") or "right" ("title  1"),
+// as chosen in the editor ("align" of the page in "captions"), otherwise mirrored
+function pdfCaptionAlign(spec, spread, side) {
   const saved = spec && spec.captions && spec.captions[spread + "-" + side];
-  if (saved) return saved;
-  const y = pdfRound(PDF_PAGE.h - bottom + PDF_CAPTION.gap);
-  return pdfCaptionRight(side) ? { xr: PDF_PAGE.w - margin, y } : { x: margin, y };
+  return (saved && saved.align) || (pdfCaptionRight(side) ? "right" : "left");
+}
+// spot of the image titles of a page (mm from the top left corner of that page): { x, y } = where the lines start,
+// or { xr, y } = where they end. Without a spot of its own: in the lower margin, one row gap of the guides
+// below the image area (gap); left-aligned starting at the left margin, right-aligned ending at the right margin
+function pdfCaptionSpot(spec, spread, side, count, margin, bottom = margin, gap = PDF_CAPTION.gap) {
+  const saved = (spec && spec.captions && spec.captions[spread + "-" + side]) || {};
+  if (saved.x !== undefined || saved.xr !== undefined) return saved;
+  const y = pdfRound(PDF_PAGE.h - bottom + gap);
+  return pdfCaptionAlign(spec, spread, side) === "right" ? { xr: PDF_PAGE.w - margin, y } : { x: margin, y };
 }
 
 const pdfRound = v => Math.round(v * 100) / 100;
